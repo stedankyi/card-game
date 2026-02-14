@@ -1,0 +1,31 @@
+[gd_scene load_steps=6 format=3 uid="uid://du7b4fcb83le5"]
+
+[ext_resource type="Script" uid="uid://08p8p4p5qx18" path="res://scripts/CardManager.cs" id="1_yqjtg"]
+[ext_resource type="Script" uid="uid://daxyh5kdpqgbb" path="res://scripts/PlayerHand.cs" id="3_lbhrr"]
+[ext_resource type="PackedScene" uid="uid://dun1fs2ef0qui" path="res://scenes/card_slot.tscn" id="3_lnu2h"]
+[ext_resource type="PackedScene" uid="uid://dqthggl2756nc" path="res://scenes/deck.tscn" id="4_lbhrr"]
+[ext_resource type="Script" uid="uid://nfyt35q1o7le" path="res://scripts/InputManager.cs" id="5_iywne"]
+
+[node name="Game" type="Node2D"]
+
+[node name="CardSlot" parent="." instance=ExtResource("3_lnu2h")]
+position = Vector2(663, 274)
+
+[node name="CardSlot2" parent="." instance=ExtResource("3_lnu2h")]
+position = Vector2(836, 276)
+
+[node name="Deck" parent="." instance=ExtResource("4_lbhrr")]
+unique_name_in_owner = true
+position = Vector2(69, 174)
+
+[node name="CardManager" type="Node2D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("1_yqjtg")
+
+[node name="PlayerHand" type="Node2D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("3_lbhrr")
+
+[node name="InputManager" type="Node2D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("5_iywne")
